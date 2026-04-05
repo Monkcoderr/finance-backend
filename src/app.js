@@ -7,7 +7,8 @@ const env = require('./config/env');
 const routes = require('./routes');
 const errorHandler = require('./middlewares/error.middleware');
 const ApiError = require('./utils/ApiError');
-
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger.json');
 const app = express();
 
 app.use(helmet());
@@ -38,6 +39,7 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/api/v1', routes);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use((req, res, next) => {
   next(new ApiError(404, `Cannot find ${req.originalUrl} on this server`));
